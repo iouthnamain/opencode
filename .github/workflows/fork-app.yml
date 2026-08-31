@@ -1,5 +1,7 @@
 name: fork app
 
+# Upstream CI uses private Blacksmith runners; this fork uses GitHub-hosted runners.
+
 on:
   pull_request:
     branches: [dev]
