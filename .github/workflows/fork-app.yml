@@ -1,0 +1,45 @@
+name: fork app
+
+# Upstream CI uses private Blacksmith runners; this fork uses GitHub-hosted runners.
+
+on:
+  pull_request:
+    branches: [dev]
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Typecheck app
+        working-directory: packages/app
+        run: bun typecheck
+
+      - name: Build app
+        working-directory: packages/app
+        run: bun run build
+
+      - name: Upload app
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: app-${{ github.sha }}
+          path: packages/app/dist
+          if-no-files-found: error
+          retention-days: 7
