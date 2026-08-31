@@ -545,6 +545,9 @@ type SessionHeaderV2ActionsState = {
 }
 
 function SessionHeaderV2Actions(props: { state: SessionHeaderV2ActionsState }) {
+  const language = useLanguage()
+  const placement = () => (language.direction() === "rtl" ? "right" : "left")
+
   return (
     <Show
       when={props.state.rail}
@@ -559,7 +562,7 @@ function SessionHeaderV2Actions(props: { state: SessionHeaderV2ActionsState }) {
       <div class="flex size-full flex-col items-center gap-1 py-2">
         <TooltipV2
           class="shrink-0"
-          placement="left"
+          placement={placement()}
           value={
             <>
               {props.state.reviewLabel}
@@ -584,7 +587,7 @@ function SessionHeaderV2Actions(props: { state: SessionHeaderV2ActionsState }) {
         </TooltipV2>
         <TooltipV2
           class="shrink-0"
-          placement="left"
+          placement={placement()}
           value={
             <>
               {props.state.fileTreeLabel}
@@ -609,7 +612,7 @@ function SessionHeaderV2Actions(props: { state: SessionHeaderV2ActionsState }) {
         </TooltipV2>
         <TooltipV2
           class="shrink-0"
-          placement="left"
+          placement={placement()}
           value={
             <>
               {props.state.terminalLabel}
@@ -634,7 +637,7 @@ function SessionHeaderV2Actions(props: { state: SessionHeaderV2ActionsState }) {
         </TooltipV2>
         <Show when={props.state.statusVisible}>
           <div class="mt-auto">
-            <TooltipV2 placement="left" value={props.state.statusLabel}>
+            <TooltipV2 placement={placement()} value={props.state.statusLabel}>
               <StatusPopoverV2 />
             </TooltipV2>
           </div>

@@ -22,9 +22,11 @@ function RailButton(
     onClick: () => void
   }>,
 ) {
+  const language = useLanguage()
+
   return (
     <TooltipV2
-      placement="right"
+      placement={language.direction() === "rtl" ? "left" : "right"}
       value={
         <>
           {props.label}
@@ -139,7 +141,7 @@ export default function NewLayout(props: ParentProps) {
           </div>
         </aside>
         <div class="flex-1 min-h-0 min-w-0 flex bg-v2-background-bg-deep">
-          <main class="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col items-start contain-strict">
+          <main class="flex-1 min-h-0 min-w-0 overflow-x-hidden flex flex-col items-start contain-strict">
             <Suspense>{props.children}</Suspense>
           </main>
         </div>
